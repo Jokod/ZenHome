@@ -1,0 +1,113 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!--
+  Zen Home tests (developers only): JUnit 4 + Robolectric (Android on the JVM) + JaCoCo.
+  Never involved in building the APK (dev/build/build-apk.sh). Run: make test
+-->
+<project xmlns="http://maven.apache.org/POM/4.0.0"
+         xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+         xsi:schemaLocation="http://maven.apache.org/POM/4.0.0 http://maven.apache.org/xsd/maven-4.0.0.xsd">
+  <modelVersion>4.0.0</modelVersion>
+  <groupId>tv.zenhome</groupId>
+  <artifactId>zenhome-tests</artifactId>
+  <version>0</version>
+  <packaging>jar</packaging>
+
+  <properties>
+    <project.build.sourceEncoding>UTF-8</project.build.sourceEncoding>
+    <maven.compiler.source>8</maven.compiler.source>
+    <maven.compiler.target>8</maven.compiler.target>
+    <robolectric.version>4.14.1</robolectric.version>
+    <android.all.version>15-robolectric-14663667-2</android.all.version>
+    <jacoco.version>0.8.12</jacoco.version>
+  </properties>
+
+  <build>
+    <directory>${project.basedir}/../out/maven</directory>
+    <sourceDirectory>${project.basedir}/../src/main/java</sourceDirectory>
+    <testSourceDirectory>${project.basedir}/../src/test/java</testSourceDirectory>
+    <testResources>
+      <testResource><directory>${project.basedir}/../src/test/resources</directory></testResource>
+      <!-- real strings and manifest, prepared by dev/test/test-resources.sh -->
+      <testResource><directory>${project.basedir}/../out/test-res</directory></testResource>
+    </testResources>
+    <plugins>
+      <plugin>
+        <groupId>org.apache.maven.plugins</groupId>
+        <artifactId>maven-compiler-plugin</artifactId>
+        <version>3.13.0</version>
+        <configuration><compilerArgs><arg>-Xlint:all,-options,-deprecation</arg></compilerArgs></configuration>
+      </plugin>
+      <plugin>
+        <groupId>org.jacoco</groupId>
+        <artifactId>jacoco-maven-plugin</artifactId>
+        <version>${jacoco.version}</version>
+        <!-- OFFLINE instrumentation: Robolectric already rewrites classes at load time, so an online JaCoCo agent
+             would no longer find their fingerprint and would count nothing. -->
+        <executions>
+          <execution><id>instrument</id><phase>process-classes</phase><goals><goal>instrument</goal></goals></execution>
+          <execution><id>restore</id><phase>test</phase><goals><goal>restore-instrumented-classes</goal></goals></execution>
+          <execution><id>report</id><phase>test</phase><goals><goal>report</goal></goals></execution>
+        </executions>
+      </plugin>
+      <plugin>
+        <groupId>org.apache.maven.plugins</groupId>
+        <artifactId>maven-surefire-plugin</artifactId>
+        <version>3.2.5</version>
+        <configuration>
+          <argLine>-Xmx1g</argLine>
+          <systemPropertyVariables>
+            <jacoco-agent.destfile>${project.build.directory}/jacoco.exec</jacoco-agent.destfile>
+          </systemPropertyVariables>
+        </configuration>
+      </plugin>
+    </plugins>
+  </build>
+
+  <dependencies>
+    <!-- Newest Android classes for compiling the tests; the APK itself is compiled against API 23 (dev/build/build-apk.sh) -->
+    <dependency>
+      <groupId>org.robolectric</groupId>
+      <artifactId>android-all</artifactId>
+      <version>${android.all.version}</version>
+      <scope>provided</scope>
+    </dependency>
+    <dependency>
+      <groupId>org.robolectric</groupId>
+      <artifactId>robolectric</artifactId>
+      <version>${robolectric.version}</version>
+      <scope>test</scope>
+      <exclusions>
+        <!-- AARs: replaced below by their classes.jar (dev/test/setup-test-tools.sh) -->
+        <exclusion><groupId>androidx.test</groupId><artifactId>monitor</artifactId></exclusion>
+        <exclusion><groupId>androidx.test.espresso</groupId><artifactId>espresso-idling-resource</artifactId></exclusion>
+      </exclusions>
+    </dependency>
+    <dependency>
+      <groupId>androidx.test</groupId>
+      <artifactId>monitor</artifactId>
+      <version>1.7.2</version>
+      <scope>system</scope>
+      <systemPath>${project.basedir}/../../.local/test-tools/lib/monitor-1.7.2.jar</systemPath>
+    </dependency>
+    <dependency>
+      <groupId>androidx.test.espresso</groupId>
+      <artifactId>espresso-idling-resource</artifactId>
+      <version>3.6.1</version>
+      <scope>system</scope>
+      <systemPath>${project.basedir}/../../.local/test-tools/lib/espresso-idling-resource-3.6.1.jar</systemPath>
+    </dependency>
+    <dependency>
+      <groupId>org.jacoco</groupId>
+      <artifactId>org.jacoco.agent</artifactId>
+      <classifier>runtime</classifier>
+      <version>${jacoco.version}</version>
+      <scope>test</scope>
+    </dependency>
+    <dependency>
+      <groupId>junit</groupId>
+      <artifactId>junit</artifactId>
+      <version>4.13.2</version>
+      <scope>test</scope>
+    </dependency>
+  </dependencies>
+</project>

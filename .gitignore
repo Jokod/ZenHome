@@ -1,0 +1,14 @@
+# Local data created by the kit (information about your TV)
+backups/
+.local/
+
+# Your own wallpapers for Zen Home (the folder README stays tracked)
+photos/*
+!photos/README.txt
+
+# Signed kit release (attach to the GitHub release, never committed)
+dist/release/
+
+# Build
+app/out/
+app/web/node_modules/

@@ -1,0 +1,38 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Textes de Zen Home. values/ = anglais (langue par défaut), values-fr/ = français. Mêmes clés dans les deux. -->
+<resources>
+    <string name="a11y_label">Zen Home : clavier à distance</string>
+    <string name="a11y_desc">Permet au panneau web de Zen Home (réseau local, protégé par PIN) d’écrire du texte dans le champ de saisie sélectionné sur la TV. Ne lit pas l’écran et n’envoie rien sur Internet.</string>
+    <string name="tile_move">Déplacer</string>
+    <string name="tile_replace">Remplacer par une autre appli</string>
+    <string name="tile_remove">Retirer du dock</string>
+    <string name="home_screen">Écran d\'accueil</string>
+    <string name="add_app">Ajouter une appli</string>
+    <string name="layout_current">Disposition : %1$d applis</string>
+    <string name="change_title">Modifier le titre</string>
+    <string name="layout_title">Disposition</string>
+    <string name="layout_4">4 applis, grandes tuiles</string>
+    <string name="layout_6">6 applis sur une ligne</string>
+    <string name="layout_8">8 applis sur deux lignes</string>
+    <string name="title_dialog">Titre de l\'écran d\'accueil</string>
+    <string name="title_hint">Laissez vide pour afficher le nom de la TV.</string>
+    <string name="save">Valider</string>
+    <string name="no_title">Aucun titre</string>
+    <string name="cancel">Annuler</string>
+    <string name="move_hint">◀  ▶  pour déplacer   ·   OK pour valider</string>
+    <string name="open">Ouvrir</string>
+    <string name="add_to_dock">Ajouter au dock</string>
+    <string name="dock_full">Dock plein : remplacer une appli…</string>
+    <string name="replace_named">Remplacer %1$s</string>
+    <string name="all_apps_title">Toutes les applications</string>
+    <string name="choose_app">Choisissez une appli</string>
+    <string name="longpress_tip">Appui long sur OK : ajouter au dock</string>
+    <string name="tv_inputs">Entrées TV</string>
+    <string name="all_apps">Toutes</string>
+    <string name="settings">Réglages</string>
+    <string name="settings_unavailable">Réglages indisponibles</string>
+    <string name="no_inputs">Aucun menu des entrées trouvé sur cette TV</string>
+    <string name="cannot_open">Impossible d\'ouvrir</string>
+    <string name="app_not_found">Appli introuvable</string>
+    <string name="date_pattern">EEEE d MMMM</string>
+</resources>

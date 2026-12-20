@@ -1,0 +1,38 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Zen Home texts. values/ = English (default), values-fr/ = French. Same keys in both. -->
+<resources>
+    <string name="a11y_label">Zen Home: remote keyboard</string>
+    <string name="a11y_desc">Lets the Zen Home web panel (local network, PIN protected) type text into the input field selected on the TV. It does not read the screen and sends nothing over the Internet.</string>
+    <string name="tile_move">Move</string>
+    <string name="tile_replace">Replace with another app</string>
+    <string name="tile_remove">Remove from dock</string>
+    <string name="home_screen">Home screen</string>
+    <string name="add_app">Add an app</string>
+    <string name="layout_current">Layout: %1$d apps</string>
+    <string name="change_title">Change the title</string>
+    <string name="layout_title">Layout</string>
+    <string name="layout_4">4 apps, large tiles</string>
+    <string name="layout_6">6 apps in one row</string>
+    <string name="layout_8">8 apps in two rows</string>
+    <string name="title_dialog">Home screen title</string>
+    <string name="title_hint">Leave empty to show the TV\'s name.</string>
+    <string name="save">Save</string>
+    <string name="no_title">No title</string>
+    <string name="cancel">Cancel</string>
+    <string name="move_hint">◀  ▶  to move   ·   OK to confirm</string>
+    <string name="open">Open</string>
+    <string name="add_to_dock">Add to dock</string>
+    <string name="dock_full">Dock full: replace an app…</string>
+    <string name="replace_named">Replace %1$s</string>
+    <string name="all_apps_title">All apps</string>
+    <string name="choose_app">Choose an app</string>
+    <string name="longpress_tip">Long-press OK: add to dock</string>
+    <string name="tv_inputs">TV inputs</string>
+    <string name="all_apps">All apps</string>
+    <string name="settings">Settings</string>
+    <string name="settings_unavailable">Settings unavailable</string>
+    <string name="no_inputs">No inputs menu found on this TV</string>
+    <string name="cannot_open">Cannot open</string>
+    <string name="app_not_found">App not found</string>
+    <string name="date_pattern">EEEE, MMMM d</string>
+</resources>

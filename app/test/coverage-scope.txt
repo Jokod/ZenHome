@@ -1,0 +1,3 @@
+# Classes that must be 100 % covered (lines and branches). One line = one class pattern.
+# The whole Java application is in scope.
+tv/zenhome/*

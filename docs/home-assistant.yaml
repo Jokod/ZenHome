@@ -1,0 +1,174 @@
+# =============================================================================
+#  Zen Home <-> Home Assistant (local network)
+#
+#  Recommended: MQTT + automatic discovery
+#    -> TV web panel: MQTT tab -> Home Assistant broker -> Save
+#    -> See docs/mqtt.md
+#
+#  Alternative: rest_command (below)
+#    1. Note the URL + PIN at the bottom left of Zen Home
+#    2. Give the TV a fixed IP address
+#    3. Replace the IP and PIN, paste into configuration.yaml
+#
+#  REST discovery (with the PIN):
+#    curl -H 'X-Zen-Pin: 4821' http://TV_IP:8080/api/ha
+# =============================================================================
+
+rest_command:
+  zen_home:
+    url: "http://192.168.1.50:8080/api/key"
+    method: POST
+    content_type: "application/json"
+    headers:
+      X-Zen-Pin: "4821"
+    payload: '{"key":"home"}'
+
+  zen_back:
+    url: "http://192.168.1.50:8080/api/key"
+    method: POST
+    content_type: "application/json"
+    headers:
+      X-Zen-Pin: "4821"
+    payload: '{"key":"back"}'
+
+  zen_ok:
+    url: "http://192.168.1.50:8080/api/key"
+    method: POST
+    content_type: "application/json"
+    headers:
+      X-Zen-Pin: "4821"
+    payload: '{"key":"ok"}'
+
+  zen_up:
+    url: "http://192.168.1.50:8080/api/key"
+    method: POST
+    content_type: "application/json"
+    headers:
+      X-Zen-Pin: "4821"
+    payload: '{"key":"up"}'
+
+  zen_down:
+    url: "http://192.168.1.50:8080/api/key"
+    method: POST
+    content_type: "application/json"
+    headers:
+      X-Zen-Pin: "4821"
+    payload: '{"key":"down"}'
+
+  zen_left:
+    url: "http://192.168.1.50:8080/api/key"
+    method: POST
+    content_type: "application/json"
+    headers:
+      X-Zen-Pin: "4821"
+    payload: '{"key":"left"}'
+
+  zen_right:
+    url: "http://192.168.1.50:8080/api/key"
+    method: POST
+    content_type: "application/json"
+    headers:
+      X-Zen-Pin: "4821"
+    payload: '{"key":"right"}'
+
+  zen_vol_up:
+    url: "http://192.168.1.50:8080/api/key"
+    method: POST
+    content_type: "application/json"
+    headers:
+      X-Zen-Pin: "4821"
+    payload: '{"key":"vol_up"}'
+
+  zen_vol_down:
+    url: "http://192.168.1.50:8080/api/key"
+    method: POST
+    content_type: "application/json"
+    headers:
+      X-Zen-Pin: "4821"
+    payload: '{"key":"vol_down"}'
+
+  zen_mute:
+    url: "http://192.168.1.50:8080/api/key"
+    method: POST
+    content_type: "application/json"
+    headers:
+      X-Zen-Pin: "4821"
+    payload: '{"key":"mute"}'
+
+  zen_power:
+    url: "http://192.168.1.50:8080/api/key"
+    method: POST
+    content_type: "application/json"
+    headers:
+      X-Zen-Pin: "4821"
+    payload: '{"key":"power"}'
+
+  zen_play_pause:
+    url: "http://192.168.1.50:8080/api/key"
+    method: POST
+    content_type: "application/json"
+    headers:
+      X-Zen-Pin: "4821"
+    payload: '{"key":"play_pause"}'
+
+  zen_stop:
+    url: "http://192.168.1.50:8080/api/key"
+    method: POST
+    content_type: "application/json"
+    headers:
+      X-Zen-Pin: "4821"
+    payload: '{"key":"stop"}'
+
+  zen_inputs:
+    url: "http://192.168.1.50:8080/api/inputs"
+    method: POST
+    headers:
+      X-Zen-Pin: "4821"
+
+  zen_settings:
+    url: "http://192.168.1.50:8080/api/settings"
+    method: POST
+    headers:
+      X-Zen-Pin: "4821"
+
+  zen_launch_netflix:
+    url: "http://192.168.1.50:8080/api/launch"
+    method: POST
+    content_type: "application/json"
+    headers:
+      X-Zen-Pin: "4821"
+    payload: '{"pkg":"com.netflix.ninja"}'
+
+  zen_launch_youtube:
+    url: "http://192.168.1.50:8080/api/launch"
+    method: POST
+    content_type: "application/json"
+    headers:
+      X-Zen-Pin: "4821"
+    payload: '{"pkg":"com.google.android.youtube.tv"}'
+
+sensor:
+  - platform: rest
+    name: Zen Home
+    resource: "http://192.168.1.50:8080/api/status"
+    headers:
+      X-Zen-Pin: "4821"
+    value_template: "{{ value_json.title_mode }}"
+    json_attributes:
+      - title
+      - layout
+      - interval
+      - url
+      - walls_custom
+    scan_interval: 60
+
+automation:
+  - alias: "TV - movie night"
+    trigger:
+      - platform: state
+        entity_id: input_boolean.movie_night
+        to: "on"
+    action:
+      - service: rest_command.zen_home
+      - delay: "00:00:02"
+      - service: rest_command.zen_launch_netflix
