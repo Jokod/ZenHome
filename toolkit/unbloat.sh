@@ -4,6 +4,7 @@
 #  macOS / Linux (bash 3.2+), started by install/macos/start.command or install/linux/start.sh
 #  Same program as unbloat.ps1: same lists, same backup file names.
 # =====================================================================
+# shellcheck disable=SC2034  # colors are read through color() with eval; INFO_* are kept as device facts
 ROOT="$(cd "$(dirname "$0")/.." && pwd)"
 LISTS="$ROOT/toolkit/lists"
 # User data (backups, photos, adb, chosen TV). In the repository: next to the kit.
@@ -30,7 +31,6 @@ if [ -t 1 ]; then
     C_Gray=$'\033[0;37m'; C_DarkGray=$'\033[0;90m'; C_White=$'\033[1;37m'; C_Cyan=$'\033[0;36m'
     C_DarkCyan=$'\033[0;36m'; C_Green=$'\033[0;32m'; C_Yellow=$'\033[0;33m'; C_Red=$'\033[0;31m'; C_0=$'\033[0m'
 else
-    # shellcheck disable=SC2034  # the colors are read indirectly by color(): eval "$C_<name>"
     C_Gray=; C_DarkGray=; C_White=; C_Cyan=; C_DarkCyan=; C_Green=; C_Yellow=; C_Red=; C_0=
 fi
 color() { eval "printf '%s' \"\$C_$1\""; }
@@ -334,7 +334,6 @@ Get_TvIdentity() {
     INFO_Brand="$(Prop ro.product.brand)"; INFO_Model="$(Prop ro.product.model)"
     INFO_Manufacturer="$(Prop ro.product.manufacturer)"
     INFO_Android="$(Prop ro.build.version.release)"; INFO_Sdk="$(Prop ro.build.version.sdk)"
-    # shellcheck disable=SC2034  # INFO_Build is kept with the other device facts
     INFO_Patch="$(Prop ro.build.version.security_patch)"; INFO_Build="$(Prop ro.build.display.id)"
     INFO_Name="$(trim "$(Sh "settings get global device_name" | tr -d '\n')")"
 }

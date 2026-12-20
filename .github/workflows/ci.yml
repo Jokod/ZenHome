@@ -50,7 +50,7 @@ jobs:
           path: ${{ runner.temp }}\set
       - name: install.ps1 on Windows PowerShell 5.1
         shell: powershell
-        run: .\dev\test-install.ps1 -Set "$env:RUNNER_TEMP\set"
+        run: .\dev\test\test-install.ps1 -Set "$env:RUNNER_TEMP\set"
       - name: install.ps1 on PowerShell 7
         shell: pwsh
         run: ./dev/test/test-install.ps1 -Set "$env:RUNNER_TEMP\set"
