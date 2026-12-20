@@ -919,7 +919,7 @@ function Do-SafeMode([string]$mode) {
     Sh "settings put global zenhome_safe $v" | Out-Null
     Sh "am force-stop $ZenPkg" | Out-Null
     Sh "am start -a android.intent.action.MAIN -c android.intent.category.HOME -n $ZenPkg/.Home" | Out-Null
-    Ok "Mode sans échec $mode : zenhome_safe = $v, accueil relancé." "Safe mode $mode: zenhome_safe = $v, home restarted."
+    Ok "Mode sans échec $mode : zenhome_safe = $v, accueil relancé." "Safe mode ${mode}: zenhome_safe = $v, home restarted."
 }
 
 function Do-Status {
