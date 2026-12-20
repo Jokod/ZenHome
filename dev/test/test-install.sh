@@ -47,7 +47,7 @@ run_installer() {   # run_installer INSTALLER [kit arguments]  -> OUT, RC
            bash "$inst" "$@" </dev/null 2>&1)"
     RC=$?
 }
-fresh_home() { rm -rf "$W/home"; mkdir -p "$W/home"; }
+fresh_home() { rm -rf "${W:?}/home"; mkdir -p "$W/home"; }
 
 echo "Bash installer (version $VERSION)"
 

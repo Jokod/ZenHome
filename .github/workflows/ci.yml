@@ -83,5 +83,5 @@ jobs:
         shell: pwsh
         run: |
           Install-Module PSScriptAnalyzer -Force -Scope CurrentUser
-          Invoke-ScriptAnalyzer -Path toolkit/unbloat.ps1 -Severity Error,Warning -EnableExit
-          Invoke-ScriptAnalyzer -Path install/remote/install.ps1 -Severity Error,Warning -EnableExit
+          Invoke-ScriptAnalyzer -Path toolkit/unbloat.ps1 -Settings dev/check/PSScriptAnalyzerSettings.psd1 -EnableExit
+          Invoke-ScriptAnalyzer -Path install/remote/install.ps1 -Settings dev/check/PSScriptAnalyzerSettings.psd1 -EnableExit

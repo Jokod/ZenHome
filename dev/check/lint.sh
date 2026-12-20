@@ -14,12 +14,13 @@ if [ -z "$SDK" ] || ! command -v javac >/dev/null; then
     bad "javac or android.jar missing (make tools)"
 else
     OUT="$(mktemp -d)"
-    if javac --release 8 -Xlint:all,-options -Werror -cp "$SDK" -d "$OUT" $(find "$ROOT/app/src/main/java" -name '*.java'); then
+    find "$ROOT/app/src/main/java" -name '*.java' > "$OUT.sources"
+    if javac --release 8 -Xlint:all,-options -Werror -cp "$SDK" -d "$OUT" @"$OUT.sources"; then
         echo "  OK"
     else
         bad "javac"
     fi
-    rm -rf "$OUT"
+    rm -rf "$OUT" "$OUT.sources"
 fi
 
 step "Shell: bash -n and shellcheck"
@@ -37,7 +38,7 @@ fi
 step "PowerShell: PSScriptAnalyzer"
 if command -v pwsh >/dev/null; then
     for f in toolkit/unbloat.ps1 install/remote/install.ps1; do
-        if pwsh -NoProfile -Command "Invoke-ScriptAnalyzer -Path '$ROOT/$f' -Severity Error,Warning -EnableExit"; then echo "  OK $f"; else bad "PSScriptAnalyzer $f"; fi
+        if pwsh -NoProfile -Command "Invoke-ScriptAnalyzer -Path '$ROOT/$f' -Settings '$ROOT/dev/check/PSScriptAnalyzerSettings.psd1' -EnableExit"; then echo "  OK $f"; else bad "PSScriptAnalyzer $f"; fi
     done
 else
     echo "  pwsh missing: skipped locally (CI runs it)"

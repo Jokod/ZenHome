@@ -12,7 +12,7 @@
 #   6. lint, JS tests, Java tests and coverage, when the test tooling is installed (make test-tools)
 set -u
 ROOT="$(cd "$(dirname "$0")/../.." && pwd)"
-cd "$ROOT"
+cd "$ROOT" || exit 1
 . "$ROOT/dev/build/env.sh"
 APK="$ROOT/dist/ZenHome.apk"
 MANIFEST="app/src/main/AndroidManifest.xml"

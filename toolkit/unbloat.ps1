@@ -387,7 +387,7 @@ function Get-State {
     if (Test-Path $f) { $s = Get-Content $f -Raw | ConvertFrom-Json } else { $s = $null }
     $h = @{ disabled = @(); anim = $null; original_home = $null; launcher_disabled = $null; backup = $null }
     if ($s) { foreach ($p in $s.PSObject.Properties) { $h[$p.Name] = $p.Value } }
-    if ($h.disabled -eq $null) { $h.disabled = @() }
+    if ($null -eq $h.disabled) { $h.disabled = @() }
     $h.disabled = @($h.disabled)
     return $h
 }

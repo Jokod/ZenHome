@@ -35,12 +35,13 @@ SDK="${ANDROID_JAR:-/usr/lib/android-sdk/platforms/android-23/android.jar}"
 [ -f "$SDK" ] || { echo "android.jar not found"; exit 1; }
 
 rm -rf out && mkdir -p out/classes
-javac --release 8 -nowarn -cp "$SDK" -d out/classes $(find src/main/java -name '*.java')
+find src/main/java -name '*.java' > out/sources.txt
+javac --release 8 -nowarn -cp "$SDK" -d out/classes @out/sources.txt
 
 if command -v dalvik-exchange >/dev/null 2>&1; then
     dalvik-exchange --dex --output=out/classes.dex out/classes
 elif command -v d8 >/dev/null 2>&1; then
-    (cd out && d8 --min-api 21 $(find classes -name '*.class'))
+    (cd out && find classes -name '*.class' -print0 | xargs -0 d8 --min-api 21)
 else
     echo "d8 / dalvik-exchange not found"; exit 1
 fi

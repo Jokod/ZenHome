@@ -59,8 +59,8 @@ function Invoke-ZenInstall([string[]]$ZenArgs) {
         function Get-ZenFile([string]$url, [string]$out, [long]$max) {
             $r = Invoke-WebRequest -Uri $url -OutFile $out -UseBasicParsing -MaximumRedirection 5 -TimeoutSec 600 -PassThru
             $final = $null
-            try { $final = $r.BaseResponse.ResponseUri } catch { }
-            if (-not $final) { try { $final = $r.BaseResponse.RequestMessage.RequestUri } catch { } }
+            try { $final = $r.BaseResponse.ResponseUri } catch { Write-Verbose 'no ResponseUri on this PowerShell version' }
+            if (-not $final) { try { $final = $r.BaseResponse.RequestMessage.RequestUri } catch { Write-Verbose 'no RequestUri on this PowerShell version' } }
             if ($final -and $final.Scheme -ne "https") { Stop-Zen "redirection hors https refusee." "redirect away from https refused." }
             if ((Get-Item -LiteralPath $out).Length -gt $max) { Stop-Zen "fichier plus gros que prevu : rejete." "file larger than expected: rejected." }
         }
