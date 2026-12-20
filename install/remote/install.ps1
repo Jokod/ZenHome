@@ -79,7 +79,7 @@ function Invoke-ZenInstall([string[]]$ZenArgs) {
             $q = New-Object Security.Cryptography.ECPoint
             $q.X = [byte[]]$x; $q.Y = [byte[]]$y
             $p = New-Object Security.Cryptography.ECParameters
-            $p.Curve = [Security.Cryptography.ECCurve]::NamedCurves.nistP256
+            $p.Curve = [Security.Cryptography.ECCurve]::CreateFromValue('1.2.840.10045.3.1.7')
             $p.Q = $q
             $ec = [Security.Cryptography.ECDsa]::Create($p)
             $verified = $ec.VerifyData($manifestBytes, $sig, [Security.Cryptography.HashAlgorithmName]::SHA256)
